@@ -1,1 +1,54 @@
-# ias2-luminaflow-infosec-report
+# IAS2 – LuminaFlow InfoSec Implementation Report
+
+Final project for **Information Assurance and Security 2 (IAS2)**: Group 2, BSIT 4-1N.
+
+This repository holds the security assessment, implemented controls and test evidence for **LuminaFlow**, our capstone system.
+
+> **Note:** All testing was done in a local/staging environment with synthetic or de-identified data. Screenshots are redacted: no real passwords, tokens or personal data appear in this repository.
+
+## Contents
+
+| Folder / File | Description |
+|---|---|
+| `report/` | Final report (`IAS2_Group2_LuminaFlow_Final.pdf`) and presentation slides |
+| `diagrams/` | System and data-flow diagram with trust boundaries |
+| `risk-register/` | Asset inventory, risk register (likelihood × impact) and security requirements |
+| `controls/` | Code and notes for each implemented security control |
+| `testing/` | Test-case records (expected vs. actual, pass/fail, date) |
+| `evidence/` | Redacted screenshots, organized by test case |
+| `awareness/` | User advisory, admin checklist and developer onboarding material |
+
+## Implemented Security Controls
+
+| # | Control | Risk Addressed | Owner | Status |
+|---|---|---|---|---|
+| C1 | [Control name] | [Risk ID] | Member 2 | Implemented |
+| C2 | [Control name] | [Risk ID] | Member 2 | Implemented |
+| C3 | [Control name] | [Risk ID] | Member 3 | Implemented |
+
+Planned controls are labeled **Proposed** or **Not Implemented** in the report.
+
+## Test Cases
+
+| ID | Test Case | Type | Result | Tester |
+|---|---|---|---|---|
+| TC1 | [Title] | Positive / Negative | Pass / Fail | Member 3 |
+| TC2 | [Title] | Positive / Negative | Pass / Fail | Member 3 |
+| TC3 | [Title] | Positive / Negative | Pass / Fail | Member 3 |
+| TC4 | [Title] | Positive / Negative | Pass / Fail | Member 1 |
+| TC5 | [Title] | Positive / Negative | Pass / Fail | Member 1 |
+
+## Members and Roles
+
+| Member | Role |
+|---|---|
+| Kyla Agapito | System Analyst & Diagram |
+| [Name] | Security Developer |
+| [Name] | Tester & Evidence Lead |
+| [Name] | Compliance, Response & Formatter |
+
+See the contribution matrix in the final report for each member's full work.
+
+## Responsible Disclosure
+
+These findings are for educational use only. Do not use this material to test any system without written permission.
