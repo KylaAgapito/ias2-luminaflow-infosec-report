@@ -35,8 +35,8 @@ Planned controls are labeled **Proposed** or **Not Implemented** in the report.
 | TC1 | [Title] | Positive / Negative | Pass / Fail | Member 3 |
 | TC2 | [Title] | Positive / Negative | Pass / Fail | Member 3 |
 | TC3 | [Title] | Positive / Negative | Pass / Fail | Member 3 |
-| TC4 | [Title] | Positive / Negative | Pass / Fail | Member 1 |
-| TC5 | [Title] | Positive / Negative | Pass / Fail | Member 1 |
+| TC4 | Customer views own bill | Positive | Pass | Member 1 |
+| TC5 | Customer cannot read another customer's bill | Negative | Pass | Member 1 |
 
 ## Members and Roles
 
