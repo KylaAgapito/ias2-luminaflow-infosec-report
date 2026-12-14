@@ -1,0 +1,126 @@
+IAS2 Control C3 - Live Terminal Execution Output (Matches TC1-TC3_20261214_demo.mp4)
+Repository : LuminaFlow
+Branch     : dev (2a0cbeb46)
+Date       : 2026-12-14
+Environment: http://localhost:3000 (Localhost Staging, Synthetic Payloads Only)
+Redaction  : PAYMONGO_WEBHOOK_SECRET omitted; HMAC digests truncated [REDACTED]
+
+========================================================================
+[SERVER BOOT - POWERSHELL TERMINAL 1]
+========================================================================
+PS E:\LuminaFlow\lf-webapp> $env:PAYMONGO_WEBHOOK_SECRET="***[REDACTED]***"
+PS E:\LuminaFlow\lf-webapp> npm run dev
+
+> lf-webapp@0.1.0 dev
+> next dev --turbo
+- Local:         http://localhost:3000
+- Environments: .env.local
+Ready in 699ms
+
+========================================================================
+[STATIC & UNIT PRE-CHECKS - POWERSHELL TERMINAL 2]
+========================================================================
+PS E:\LuminaFlow\lf-webapp> npx eslint lib/validation/paymongo*.ts app/api/.../route.ts
+ESLint result: 0 errors, 0 warnings
+
+PS E:\LuminaFlow\lf-webapp> node --test .tmp-test/paymongo.test.js
+TAP version 13
+ok 1 - TC1 positive: accepts valid PayMongo HMAC signature (2.37ms)
+ok 2 - TC2 negative: fails closed when PAYMONGO_WEBHOOK_SECRET missing (0.87ms)
+ok 3 - TC2 negative: rejects missing/tampered HMAC signatures (1.37ms)
+ok 4 - TC2 negative: rejects expired/replayed timestamps > 300s (0.42ms)
+ok 5 - TC3 negative: rejects malformed & traversal reference_number (0.64ms)
+ok 6 - TC3 negative: rejects negative/underpaid centavo tampering (0.20ms)
+ok 7 - TC3 negative: rejects invalid checkout payload inputs (0.42ms)
+# tests 7 | # pass 7 | # fail 0 | # skipped 0
+
+========================================================================
+[TC1] LIVE EXECUTION
+========================================================================
+PS E:\LuminaFlow> $env:PAYMONGO_WEBHOOK_SECRET="***[REDACTED]***"; python run_tc1_tc3.py --tc TC1
+========================================================================
+[TC1] Positive: Valid HMAC-SHA256 signed PayMongo webhook accepted
+Time      : 2026-12-14 20:31:37 (Localhost Staging)
+Endpoint  : POST /api/webhooks/paymongo
+Signature : t=1797251497,te=347b96b0...[REDACTED],li=
+Payload   : {"data":{"type":"event","attributes":{"type":"source.chargeable"}}}
+Expected  : HTTP 200 (signature verified cleanly)
+Actual    : HTTP 200 {"status":"ignored"}
+Result    : PASS
+
+--- Server Log (Terminal 1) ---
+ POST /api/webhooks/paymongo 200 in 135ms
+
+========================================================================
+[TC2] LIVE EXECUTION
+========================================================================
+PS E:\LuminaFlow> python run_tc1_tc3.py --tc TC2
+========================================================================
+[TC2a] Negative: Unauthenticated webhook (missing paymongo-signature)
+Time      : 2026-12-14 20:31:41 (Localhost Staging)
+Endpoint  : POST /api/webhooks/paymongo | Signature: <omitted>
+Payload   : {"data":{"type":"event","attributes":{"type":"payment.paid","data":{}}}}
+Expected  : HTTP 401 No signature provided
+Actual    : HTTP 401 {"error":"No signature provided"}
+Result    : PASS
+========================================================================
+[TC2b] Negative: Forged signature with x-dev-bypass-signature blocked
+Time      : 2026-12-14 20:31:41 (Localhost Staging)
+Signature : t=1797251500,te=55d5ed24...[REDACTED],li=
+Headers   : {"x-dev-bypass-signature": "true"}
+Expected  : HTTP 401 Invalid signature
+Actual    : HTTP 401 {"error":"Invalid signature"}
+Result    : PASS
+========================================================================
+[TC2c] Negative: Replayed webhook with expired timestamp (> 300s)
+Time      : 2026-12-14 20:31:41 (Localhost Staging)
+Signature : t=1797250900,te=df310e1a...[REDACTED],li=
+Expected  : HTTP 401 Webhook signature timestamp outside allowed window
+Actual    : HTTP 401 {"error":"Webhook signature timestamp outside allowed window"}
+Result    : PASS
+
+--- Server Log (Terminal 1) ---
+Webhook signature verification failed: No signature provided
+ POST /api/webhooks/paymongo 401 in 37ms
+Webhook signature verification failed: Invalid signature
+ POST /api/webhooks/paymongo 401 in 35ms
+Webhook signature verification failed: timestamp outside allowed window
+ POST /api/webhooks/paymongo 401 in 35ms
+
+========================================================================
+[TC3] LIVE EXECUTION
+========================================================================
+PS E:\LuminaFlow> python run_tc1_tc3.py --tc TC3
+========================================================================
+[TC3a] Negative: Signed webhook with traversal reference_number rejected
+Time      : 2026-12-14 20:31:45 (Localhost Staging)
+Signature : t=1797251505,te=7c1b9ed3...[REDACTED],li=
+Payload   : {"amount": 50000, "metadata": {"reference_number": "../../etc/passwd"}}
+Expected  : HTTP 400 Invalid reference number format
+Actual    : HTTP 400 {"error":"Invalid reference number format"}
+Result    : PASS
+========================================================================
+[TC3b] Negative: Signed webhook with negative payment amount rejected
+Time      : 2026-12-14 20:31:45 (Localhost Staging)
+Signature : t=1797251505,te=cde2e465...[REDACTED],li=
+Payload   : {"amount": -500, "reference_number": "11111111-...::BILL-TEST-001"}
+Expected  : HTTP 400 Invalid payment amount in webhook payload
+Actual    : HTTP 400 {"error":"Invalid payment amount in webhook payload"}
+Result    : PASS
+========================================================================
+[TC3c] Negative: Invalid checkout inputs (bad UUID & negative amount) rejected
+Time      : 2026-12-14 20:31:46 (Localhost Staging)
+Endpoint  : POST /api/customer/payments/create-checkout
+Payload   : {"billId": "not-a-uuid", "billNumber": "../bad", "amount": -10}
+Expected  : HTTP 400 Invalid billId format.
+Actual    : HTTP 400 {"error":"Invalid billId format."}
+Result    : PASS
+
+--- Server Log (Terminal 1) ---
+ POST /api/webhooks/paymongo 400 in 191ms
+ POST /api/webhooks/paymongo 400 in 61ms
+ POST /api/customer/payments/create-checkout 400 in 735ms
+
+========================================================================
+OVERALL SUMMARY: ALL TESTS PASSED (7/7 Unit Tests + TC1-TC3 Live Verified)
+========================================================================

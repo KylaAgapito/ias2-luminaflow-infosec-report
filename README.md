@@ -24,7 +24,7 @@ This repository holds the security assessment, implemented controls and test evi
 |---|---|---|---|---|
 | C1 | [Control name] | [Risk ID] | Member 2 | Implemented |
 | C2 | [Control name] | [Risk ID] | Member 2 | Implemented |
-| C3 | [Control name] | [Risk ID] | Member 3 | Implemented |
+| C3 | Input validation + PayMongo webhook signature check | [Risk ID - TBD] | Member 3 (Jayson) | Implemented |
 
 Planned controls are labeled **Proposed** or **Not Implemented** in the report.
 
@@ -32,9 +32,9 @@ Planned controls are labeled **Proposed** or **Not Implemented** in the report.
 
 | ID | Test Case | Type | Result | Tester |
 |---|---|---|---|---|
-| TC1 | [Title] | Positive / Negative | Pass / Fail | Member 3 |
-| TC2 | [Title] | Positive / Negative | Pass / Fail | Member 3 |
-| TC3 | [Title] | Positive / Negative | Pass / Fail | Member 3 |
+| TC1 | Valid HMAC-SHA256 signed PayMongo webhook allowed | Positive | Pass | Member 3 |
+| TC2 | Unauthorized, forged, and replayed webhooks denied | Negative | Pass | Member 3 |
+| TC3 | Path traversal, negative amount, and invalid checkout input rejected | Negative | Pass | Member 3 |
 | TC4 | Customer views own bill | Positive | Pass | Member 1 |
 | TC5 | Customer cannot read another customer's bill | Negative | Pass | Member 1 |
 
@@ -44,7 +44,7 @@ Planned controls are labeled **Proposed** or **Not Implemented** in the report.
 |---|---|
 | Kyla Agapito | System Analyst & Diagram |
 | [Name] | Security Developer |
-| [Name] | Tester & Evidence Lead |
+| Jayson Combate | Tester & Evidence Lead |
 | [Name] | Compliance, Response & Formatter |
 
 See the contribution matrix in the final report for each member's full work.
