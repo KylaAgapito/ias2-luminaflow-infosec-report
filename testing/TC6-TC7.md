@@ -1,8 +1,8 @@
 # Test Cases TC6–TC7: Role Denial and Session Revocation
 
-**Prepared by:** Franzel (Member 2) · **Date prepared:** 2026-12-16  
+**Prepared by:** Franzel Erin Bagania (Member 2) · **Date prepared:** 2026-12-16  
 **Tester:** *Pending (Member 3, Jayson, or the assigned tester)* · **Date executed:** *Pending*  
-**LuminaFlow commit under test:** *Pending, the merge commit of the C1 and C2 pull requests into `dev`*  
+**LuminaFlow commit under test:** `dev` at or after `c99336c7` (C1 merge `8299ce91`, C2 merge `c99336c7`); the tester records the exact commit used  
 **Environment:** local web app (`http://localhost:3000`) and local lf-api, connected to the team's **dev** Supabase project (non-production). Synthetic accounts only. Do not run these against the production deployment.  
 **Status of this file:** procedures only. **No actual result has been recorded and no test is marked Pass or Fail.** The tester fills in *Actual*, *Status* and *Evidence*.
 
