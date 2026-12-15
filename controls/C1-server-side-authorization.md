@@ -1,17 +1,17 @@
 # Control C1: Server-Side Authorization
 
 **Control ID:** C1  
-**Owner:** Franzel (Member 2, Security Developer)  
+**Owner:** Franzel Erin Bagania (Member 2, Security Developer)  
 **Risk addressed:** R1, broken access control between customers and roles  
 **Requirements:** FR-02 (primary), FR-01 (existing, unchanged)  
 **Test case:** TC6 (`testing/TC6-TC7.md`)  
-**Status:** **Proposed**. Code is complete and has been run against the dev database, but the LuminaFlow pull request is not merged. This file will be changed to *Implemented* only after the merge and a passing TC6.
+**Status:** **Implemented (code merged to `dev`); verification pending.** The code is merged and was run against the dev database by the developer. TC6 has not been executed yet, so no pass is claimed. The *Actual* and *Status* fields in `testing/TC6-TC7.md` are filled in by the tester.
 
 | Item | Value |
 |---|---|
 | LuminaFlow branch | `feat/ias2-c1-server-side-authorization` (to `dev`) |
-| Pull request | [KylaAgapito/LuminaFlow#413](https://github.com/KylaAgapito/LuminaFlow/pull/413), open, not merged |
-| Merge commit | *pending* |
+| Pull request | [KylaAgapito/LuminaFlow#413](https://github.com/KylaAgapito/LuminaFlow/pull/413), approved and merged |
+| Merge commit | `8299ce91` (code commit `a55252e1`) |
 | Database migration | `20261216_c1_server_side_authorization.sql`, applied to the team's **dev** Supabase project on 2026-12-16 (rollback file included) |
 
 ---

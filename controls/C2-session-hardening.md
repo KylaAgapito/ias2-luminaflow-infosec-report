@@ -1,17 +1,17 @@
 # Control C2: Session Hardening
 
 **Control ID:** C2  
-**Owner:** Franzel (Member 2, Security Developer)  
+**Owner:** Franzel Erin Bagania (Member 2, Security Developer)  
 **Risk addressed:** R2, account takeover or session misuse  
 **Requirements:** FR-03, FR-04 (NFR-03 partly, see limitations)  
 **Test case:** TC7 (`testing/TC6-TC7.md`)  
-**Status:** **Proposed**. Code is complete and tested by the developer, but the LuminaFlow pull request is not merged. This file will be changed to *Implemented* only after the merge and a passing TC7.
+**Status:** **Implemented (code merged to `dev`); verification pending.** The code is merged and was checked by the developer. TC7 has not been executed yet, so no pass is claimed. The *Actual* and *Status* fields in `testing/TC6-TC7.md` are filled in by the tester.
 
 | Item | Value |
 |---|---|
 | LuminaFlow branch | `feat/ias2-c2-session-hardening` (to `dev`) |
-| Pull request | [KylaAgapito/LuminaFlow#414](https://github.com/KylaAgapito/LuminaFlow/pull/414), open, not merged |
-| Merge commit | *pending* |
+| Pull request | [KylaAgapito/LuminaFlow#414](https://github.com/KylaAgapito/LuminaFlow/pull/414), approved and merged |
+| Merge commit | `c99336c7` (code commit `a39af167`) |
 | Database migration | `20261216_c2_session_hardening.sql`, applied to the team's **dev** Supabase project on 2026-12-16 |
 
 ---
