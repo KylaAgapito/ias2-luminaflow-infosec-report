@@ -22,8 +22,8 @@ This repository holds the security assessment, implemented controls and test evi
 
 | # | Control | Risk Addressed | Owner | Status |
 |---|---|---|---|---|
-| C1 | [Control name] | [Risk ID] | Member 2 | Implemented |
-| C2 | [Control name] | [Risk ID] | Member 2 | Implemented |
+| C1 | [Control name] | [Risk ID] | Member 2 (Franzel) | Implemented |
+| C2 | [Control name] | [Risk ID] | Member 2 (Franzel) | Implemented |
 | C3 | Input validation + PayMongo webhook signature check | [Risk ID - TBD] | Member 3 (Jayson) | Implemented |
 
 Planned controls are labeled **Proposed** or **Not Implemented** in the report.
@@ -43,7 +43,7 @@ Planned controls are labeled **Proposed** or **Not Implemented** in the report.
 | Member | Role |
 |---|---|
 | Kyla Agapito | System Analyst & Diagram |
-| [Name] | Security Developer |
+| Franzel Erin Bagania | Security Developer |
 | Jayson Combate | Tester & Evidence Lead |
 | [Name] | Compliance, Response & Formatter |
 
