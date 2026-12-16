@@ -5,7 +5,7 @@
 **Risk addressed:** R2, account takeover or session misuse  
 **Requirements:** FR-03, FR-04 (NFR-03 partly, see limitations)  
 **Test case:** TC7 (`testing/TC6-TC7.md`)  
-**Status:** **Implemented (code merged to `dev`); verification pending.** The code is merged and was checked by the developer. TC7 has not been executed yet, so no pass is claimed. The *Actual* and *Status* fields in `testing/TC6-TC7.md` are filled in by the tester.
+**Status:** **Implemented.** Code merged to `dev` (PR #414) and TC7 **Pass** on 2026-12-16 at `dev` @ `8299ce91f`, recorded by Member 3 (Jayson) in the final report, Section 8.2. NFR-03 is only partly met (no idle timeout). The evidence image files are to be uploaded by Jayson.
 
 | Item | Value |
 |---|---|
@@ -58,7 +58,7 @@ Think of each token as a ticket stamped with a version number. The server keeps 
 3. Mobile token: log in, call `POST /api/v1/auth/logout`, then call any protected route with the old token. Expected: 401 "Session has been revoked".
 
 ## 8. Developer pre-check (not a test result)
-On 2026-12-16: the lf-api suite passed (210 tests, 17 new for this control; 193 before). A live check on the dev Supabase project with one throwaway synthetic user (deleted afterwards) showed: the old call returned 403 and the session stayed valid; `revoke_user_sessions` returned 1 session removed; the same access token then got 403 `session_not_found`; the old refresh token was refused; and a signed-in user and an anonymous caller were both refused when they tried to call the function. TC7 is executed and recorded by the tester.
+On 2026-12-16: the lf-api suite passed (210 tests, 17 new for this control; 193 before). A live check on the dev Supabase project with one throwaway synthetic user (deleted afterwards) showed: the old call returned 403 and the session stayed valid; `revoke_user_sessions` returned 1 session removed; the same access token then got 403 `session_not_found`; the old refresh token was refused; and a signed-in user and an anonymous caller were both refused when they tried to call the function. TC7 was then executed and recorded by the tester (Pass, 2026-12-16); see `testing/TC6-TC7.md`.
 
 ## 9. Limitations and residual risk (for Sections 9 and 12)
 - A Supabase access token that has already been issued stays cryptographically valid until it expires (default one hour). Pages and server actions call `getUser()`, so they refuse it at once, but the route guard in `proxy.ts` only checks the token locally. Pages were checked; every individual API route was not.
