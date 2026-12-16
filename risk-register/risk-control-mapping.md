@@ -14,17 +14,17 @@ Owner: Franzel (Member 2).
 
 ## 6.2 Mapping
 
-| Risk | Requirements | Control | Owner | Expected evidence | Priority | Status |
+| Risk | Requirements | Control | Owner | Evidence | Priority | Status |
 |---|---|---|---|---|---|---|
 | R1 | FR-01, FR-02, NFR-01 | C1 (FR-01 already covered by existing controls) | Franzel | Control record; TC6 probe output and role-denied screenshots | 1 – Critical | Implemented; reassess in Section 9 |
 | R2 | FR-03, FR-04, NFR-01, NFR-03 | C2 | Franzel | Control record; TC7 pytest output and deactivated-session screenshot | 2 – High | Implemented; reassess in Section 9 |
 | R3 | FR-05, FR-06, FR-08, NFR-02 | C3 | Jayson | Control record; TC1–TC3 records and screenshots (available) | 2 – High | Implemented; reassess in Section 9 |
-| R4 | FR-07, NFR-07 | None assigned | Franzel (to confirm) | Rejected invalid batch | 3 – High | Proposed |
-| R5 | NFR-02 | None assigned | Jayson (to confirm) | Redacted secret-scan result | 3 – High | Proposed |
-| R6 | NFR-04, NFR-05 | None assigned | Nyzel (to confirm) | Sample audit record; redacted error response | 4 – Medium | Proposed |
-| R7 | NFR-08 | None assigned | Kyla (to confirm) | Storage check after logout | 4 – Medium | Proposed |
-| R8 | NFR-06, NFR-07 | None assigned | Kyla (to confirm) | Restore test record | 4 – Medium | Proposed |
-| R9 | FR-09 | None assigned | Franzel (to confirm) | Rejected non-image and oversized upload | 4 – Medium | Proposed |
+| R4 | FR-07, NFR-07 | None implemented | Franzel | None | 3 – High | Proposed |
+| R5 | NFR-02 | None implemented | Jayson | None | 3 – High | Proposed |
+| R6 | NFR-04, NFR-05 | None implemented | Nyzel | None | 4 – Medium | Proposed |
+| R7 | NFR-08 | None implemented | Kyla | None | 4 – Medium | Proposed |
+| R8 | NFR-06, NFR-07 | None implemented | Kyla | None | 4 – Medium | Proposed |
+| R9 | FR-09 | None implemented | Franzel | None | 4 – Medium | Proposed |
 
 ## 6.3 Proposed schedule
 
@@ -58,6 +58,6 @@ The submission date has not been announced, so these dates need team agreement.
 
 ## 6.5 Limitations
 
-- Controls C1–C3 address R1–R3 only. R4–R9 have no assigned control.
+- Controls C1–C3 address R1–R3 only. R4–R9 were not built within the assessment period and remain Proposed; no design, test or evidence is recorded for them. Follow-up and owners are listed in Section 12 of the report.
 - C3 limitations (per Jayson's record): no per-event-ID deduplication within the 300-second replay window; dependence on `PAYMONGO_WEBHOOK_SECRET` being set in every deployment.
 - The application source code was not inspected for this mapping. C3 details come from Jayson's control record in the report repo.
