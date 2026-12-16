@@ -2,7 +2,7 @@
 
 Owner: Franzel (Member 2).
 
-> **Revision note (2026-12-16).** **C1, C2 and C3 are Implemented.** C1 (PR #413) and C2 (PR #414) are merged to `dev`, and TC6 and TC7 passed on 2026-12-16 at `dev` @ `8299ce91f` (recorded by Jayson). C3 (PR #411) passed TC1–TC3 on 2026-12-14. The TC6 and TC7 evidence image files are to be uploaded by Jayson.
+> **Revision note (2026-12-16).** **C1, C2 and C3 are Implemented.** C1 (PR #413) and C2 (PR #414) are merged to `dev`, and TC6 and TC7 passed on 2026-12-16 at `dev` @ `8299ce91f` (recorded by Jayson). C3 (PR #411) passed TC1–TC3 on 2026-12-14.
 
 ## 6.1 Controls
 
@@ -36,7 +36,7 @@ The submission date has not been announced, so these dates need team agreement.
 | Dec 15 | Review Sections 4–5; confirm C1 scope | Franzel, team | Done |
 | Dec 16 | C1 (#413) and C2 (#414) pull requests opened, approved and merged into `dev` | Franzel, Kyla | Done |
 | Dec 16 | TC6 and TC7 run on `dev` @ `8299ce91f`; statuses updated | Jayson, Franzel | Done |
-| Pending | Upload TC6 and TC7 evidence images to `evidence/` | Jayson | Pending |
+| Dec 16 | TC6 and TC7 evidence images added to `evidence/` | Jayson, Franzel | Done |
 
 ## 6.4 Test traceability
 

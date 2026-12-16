@@ -5,7 +5,7 @@
 **Risk addressed:** R1, broken access control between customers and roles  
 **Requirements:** FR-02 (primary), FR-01 (existing, unchanged)  
 **Test case:** TC6 (`testing/TC6-TC7.md`)  
-**Status:** **Implemented.** Code merged to `dev` (PR #413) and TC6 **Pass** on 2026-12-16 at `dev` @ `8299ce91f`, recorded by Member 3 (Jayson) in the final report, Section 8.2. The evidence image files are to be uploaded by Jayson.
+**Status:** **Implemented.** Code merged to `dev` (PR #413) and TC6 **Pass** on 2026-12-16 at `dev` @ `8299ce91f`, recorded by Member 3 (Jayson) in the final report, Section 8.2.
 
 | Item | Value |
 |---|---|

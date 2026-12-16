@@ -4,7 +4,7 @@
 **Tester:** Member 3 (Jayson Combate) · **Date executed:** 2026-12-16  
 **LuminaFlow commit under test:** `dev` at `8299ce91f` (contains the C1 merge `8299ce91` and the C2 merge `c99336c7`)  
 **Environment:** local web app (`http://localhost:3000`) and local lf-api, connected to the team's **dev** Supabase project (non-production). Synthetic accounts only. Do not run these against the production deployment.  
-**Status of this file:** procedures plus results. The *Actual*, *Status* and *Evidence* fields below were recorded by Member 3 (Jayson) in the final report, Section 8.2, and copied here by Franzel. **The evidence image files named below are not yet in this repository's `evidence/` folder; Jayson needs to upload them.**
+**Status of this file:** procedures plus results. The *Actual*, *Status* and *Evidence* fields below were recorded by Member 3 (Jayson) in the final report, Section 8.2, and copied here by Franzel. The four evidence images named below are in `evidence/`.
 
 **Redaction rule for evidence:** no passwords, tokens (access or refresh), API keys, cookies or real personal data in screenshots. Show status codes, error text and policy results only.
 
@@ -56,7 +56,9 @@
 |---|---|
 | Actual | 2026-12-16, `dev` @ `8299ce91f`, local Next.js (`http://localhost:3000`) and dev Supabase. **TC6a:** an authenticated synthetic customer sent `PATCH /rest/v1/profiles` with `{"role":1}` and got HTTP 403 `{"code":"42501","message":"permission denied for table profiles"}`; a read-back confirmed `role=4`. **TC6b to TC6e:** all 26 probes matched the expected result (P9 rows=0, P10 rows=51; P6, P7, P8 rows=0; P16 rows=2, P17 rows=0; P4, P28 ERR 42501; P13, P20 rows=0; P27 ERR 42501; P21 rows=1; P22 to P24 ERR 42501; P26 rows=0) and rolled back automatically. **TC6f:** unauthenticated checkout returned HTTP 401 `Unauthorized`; Customer A requesting Customer B's bill returned HTTP 404 `Bill not found.`; the cron route returned HTTP 401 both with no header and with a wrong Bearer secret. |
 | Status | **Pass** |
-| Evidence | `evidence/TC6_20261216_probe-output.png`, `evidence/TC6_20261216_role-denied.png` (named in the final report; files to be uploaded by Jayson) |
+| Evidence | `evidence/TC6_20261216_probe-output.png`, `evidence/TC6_20261216_role-denied.png` (figures 7 and 8 of the final report) |
+
+**Evidence notes.** In `TC6_20261216_role-denied.png` the server-log annotation says the first 401 came from `proxy.ts`. `/api` paths are public in `proxy.ts`, so that 401 comes from the route's own login check, which is the control under test. No tokens or keys are shown.
 
 ---
 
@@ -95,7 +97,9 @@
 |---|---|
 | Actual | 2026-12-16, `dev` @ `8299ce91f`, lf-api pytest, uvicorn (`127.0.0.1:8011`), Next.js (`:3000`) and dev Supabase. **TC7a/7b:** `pytest tests/test_session_revocation.py tests/test_password_change.py` passed 37 of 37 in 67.98 s (16 session-revocation tests and 21 password-change tests), covering expired, wrong-key, altered, `alg: none`, missing-claim, logged-out and password-changed sessions. **TC7b live:** a synthetic Meter Reader logged in, `GET /api/v1/me` returned 200, `POST /api/v1/auth/logout` returned 204, and reusing the old token returned HTTP 401 `Session has been revoked`. **TC7c:** for an active synthetic web customer, `is_active` was set to false and `public.revoke_user_sessions` removed 1 session; `/auth/v1/user` then returned HTTP 403 `session_not_found` and `GET /customer/dashboard` redirected (HTTP 307) to `/auth/login/customer`. |
 | Status | **Pass** (NFR-03 only partly covered: the idle timeout is not implemented) |
-| Evidence | `evidence/TC7_20261216_pytest-output.png`, `evidence/TC7_20261216_deactivated-session-rejected.png` (named in the final report; files to be uploaded by Jayson) |
+| Evidence | `evidence/TC7_20261216_pytest-output.png`, `evidence/TC7_20261216_deactivated-session-rejected.png` (figures 9 and 10 of the final report) |
+
+**Evidence notes.** `TC7_20261216_pytest-output.png` is a summary view: it collapses 19 of the 21 password-change tests into one line, and the total (37 passed) is the full result. The raw pytest output should be kept with the team's records.
 
 ---
 

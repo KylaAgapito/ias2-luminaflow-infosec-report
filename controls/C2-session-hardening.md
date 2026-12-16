@@ -5,7 +5,7 @@
 **Risk addressed:** R2, account takeover or session misuse  
 **Requirements:** FR-03, FR-04 (NFR-03 partly, see limitations)  
 **Test case:** TC7 (`testing/TC6-TC7.md`)  
-**Status:** **Implemented.** Code merged to `dev` (PR #414) and TC7 **Pass** on 2026-12-16 at `dev` @ `8299ce91f`, recorded by Member 3 (Jayson) in the final report, Section 8.2. NFR-03 is only partly met (no idle timeout). The evidence image files are to be uploaded by Jayson.
+**Status:** **Implemented.** Code merged to `dev` (PR #414) and TC7 **Pass** on 2026-12-16 at `dev` @ `8299ce91f`, recorded by Member 3 (Jayson) in the final report, Section 8.2. NFR-03 is only partly met (no idle timeout).
 
 | Item | Value |
 |---|---|
