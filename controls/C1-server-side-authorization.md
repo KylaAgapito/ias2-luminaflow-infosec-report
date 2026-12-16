@@ -5,7 +5,7 @@
 **Risk addressed:** R1, broken access control between customers and roles  
 **Requirements:** FR-02 (primary), FR-01 (existing, unchanged)  
 **Test case:** TC6 (`testing/TC6-TC7.md`)  
-**Status:** **Implemented (code merged to `dev`); verification pending.** The code is merged and was run against the dev database by the developer. TC6 has not been executed yet, so no pass is claimed. The *Actual* and *Status* fields in `testing/TC6-TC7.md` are filled in by the tester.
+**Status:** **Implemented.** Code merged to `dev` (PR #413) and TC6 **Pass** on 2026-12-16 at `dev` @ `8299ce91f`, recorded by Member 3 (Jayson) in the final report, Section 8.2.
 
 | Item | Value |
 |---|---|
@@ -59,7 +59,7 @@ Supabase evaluates a row-level-security policy for every database request made w
 3. `POST /api/customer/payments/create-checkout` with no login: 401. With another customer's bill id: "Bill not found". `GET /api/cron/disconnection-notices` without the secret: 401.
 
 ## 7. Developer pre-check (not a test result)
-On 2026-12-15 a 20-probe baseline on the dev database reproduced findings 1 to 4 (inside rolled-back transactions). The migration was applied on 2026-12-16 and the saved probe script (26 probes) then returned the expected result for every probe. The two routes passed type-checking and the project build, and a locally started build answered 401 to an unauthenticated checkout request and to cron requests with no secret, a wrong secret, and a same-length wrong secret. The permitted paths of the two routes were not exercised, to avoid writing to the shared database. These are the developer's own checks; TC6 is executed and recorded by the tester.
+On 2026-12-15 a 20-probe baseline on the dev database reproduced findings 1 to 4 (inside rolled-back transactions). The migration was applied on 2026-12-16 and the saved probe script (26 probes) then returned the expected result for every probe. The two routes passed type-checking and the project build, and a locally started build answered 401 to an unauthenticated checkout request and to cron requests with no secret, a wrong secret, and a same-length wrong secret. The permitted paths of the two routes were not exercised, to avoid writing to the shared database. These are the developer's own checks; TC6 was then executed and recorded by the tester (Pass, 2026-12-16); see `testing/TC6-TC7.md`.
 
 ## 8. Limitations and residual risk (for Sections 9 and 12)
 - `staff_accounts` is still readable by every signed-in user (customer pages join it for the assigned staff member's name). Narrowing it needs a column-level or view-based change to those pages. **Not Implemented.**
